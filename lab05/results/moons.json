@@ -1,0 +1,21 @@
+{
+  "model": "2-8-8-1 tanh, BCE with logits, full-batch SGD lr 0.5 linear decay to 0.05",
+  "train": 140,
+  "test": 60,
+  "epochs": 150,
+  "params": 105,
+  "graph_nodes_per_step": 28668,
+  "engine": {
+    "final_loss": 0.2453381452789546,
+    "train_acc": 0.8928571428571429,
+    "test_acc": 0.95,
+    "seconds": 94.09393123899986,
+    "ms_per_epoch": 627.2928749266657
+  },
+  "torch": {
+    "final_loss": 0.3218943774700165,
+    "test_acc": 0.9333333373069763,
+    "seconds": 0.07773526500000116,
+    "ms_per_epoch": 0.5182351000000077
+  }
+}

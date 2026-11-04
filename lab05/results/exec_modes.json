@@ -1,0 +1,154 @@
+{
+  "env": {
+    "torch": "2.15.0+cu132",
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v233-x86_64-with-glibc2.39",
+    "threads": 2
+  },
+  "rows": [
+    {
+      "workload": "MLP 256-512-512-512-10",
+      "batch": 1,
+      "mode": "eager",
+      "first_call_ms": 0.20510399986051198,
+      "steady_ms": 0.12564749999910418,
+      "max_abs_diff": 0.0
+    },
+    {
+      "workload": "MLP 256-512-512-512-10",
+      "batch": 1,
+      "mode": "jit.trace",
+      "first_call_ms": 551.7769459997908,
+      "steady_ms": 0.12683799991464184,
+      "max_abs_diff": 0.0
+    },
+    {
+      "workload": "MLP 256-512-512-512-10",
+      "batch": 1,
+      "mode": "torch.compile",
+      "first_call_ms": 3903.964943000119,
+      "steady_ms": 0.13184750002892542,
+      "max_abs_diff": 7.450580596923828e-09
+    },
+    {
+      "workload": "MLP 256-512-512-512-10",
+      "batch": 64,
+      "mode": "eager",
+      "first_call_ms": 0.7181970001965965,
+      "steady_ms": 0.6665999999313499,
+      "max_abs_diff": 0.0
+    },
+    {
+      "workload": "MLP 256-512-512-512-10",
+      "batch": 64,
+      "mode": "jit.trace",
+      "first_call_ms": 31.577415000128894,
+      "steady_ms": 0.7400330000564281,
+      "max_abs_diff": 0.0
+    },
+    {
+      "workload": "MLP 256-512-512-512-10",
+      "batch": 64,
+      "mode": "torch.compile",
+      "first_call_ms": 91.19541999984904,
+      "steady_ms": 0.8807885000123861,
+      "max_abs_diff": 3.073364496231079e-08
+    },
+    {
+      "workload": "MLP 256-512-512-512-10",
+      "batch": 1024,
+      "mode": "eager",
+      "first_call_ms": 6.487451000111832,
+      "steady_ms": 7.983919000025708,
+      "max_abs_diff": 0.0
+    },
+    {
+      "workload": "MLP 256-512-512-512-10",
+      "batch": 1024,
+      "mode": "jit.trace",
+      "first_call_ms": 90.44305800011898,
+      "steady_ms": 7.7945460000137246,
+      "max_abs_diff": 0.0
+    },
+    {
+      "workload": "MLP 256-512-512-512-10",
+      "batch": 1024,
+      "mode": "torch.compile",
+      "first_call_ms": 120.77660199997808,
+      "steady_ms": 6.869443499908812,
+      "max_abs_diff": 4.470348358154297e-08
+    },
+    {
+      "workload": "elementwise chain",
+      "batch": 1,
+      "mode": "eager",
+      "first_call_ms": 0.10485799998605216,
+      "steady_ms": 0.05297650011470978,
+      "max_abs_diff": 0.0
+    },
+    {
+      "workload": "elementwise chain",
+      "batch": 1,
+      "mode": "jit.trace",
+      "first_call_ms": 5.601471000090896,
+      "steady_ms": 0.04673300009017112,
+      "max_abs_diff": 0.0
+    },
+    {
+      "workload": "elementwise chain",
+      "batch": 1,
+      "mode": "torch.compile",
+      "first_call_ms": 48.67439899999226,
+      "steady_ms": 0.01716350004699052,
+      "max_abs_diff": 0.0
+    },
+    {
+      "workload": "elementwise chain",
+      "batch": 64,
+      "mode": "eager",
+      "first_call_ms": 1.3409440000486939,
+      "steady_ms": 0.8340934999750971,
+      "max_abs_diff": 0.0
+    },
+    {
+      "workload": "elementwise chain",
+      "batch": 64,
+      "mode": "jit.trace",
+      "first_call_ms": 12.062203999903431,
+      "steady_ms": 0.8378429999993386,
+      "max_abs_diff": 0.0
+    },
+    {
+      "workload": "elementwise chain",
+      "batch": 64,
+      "mode": "torch.compile",
+      "first_call_ms": 43.809799999962706,
+      "steady_ms": 0.31353899998975976,
+      "max_abs_diff": 1.1920928955078125e-07
+    },
+    {
+      "workload": "elementwise chain",
+      "batch": 1024,
+      "mode": "eager",
+      "first_call_ms": 21.71944099995926,
+      "steady_ms": 19.309061499939162,
+      "max_abs_diff": 0.0
+    },
+    {
+      "workload": "elementwise chain",
+      "batch": 1024,
+      "mode": "jit.trace",
+      "first_call_ms": 150.02999800003636,
+      "steady_ms": 18.63420150004913,
+      "max_abs_diff": 0.0
+    },
+    {
+      "workload": "elementwise chain",
+      "batch": 1024,
+      "mode": "torch.compile",
+      "first_call_ms": 47.04405099982978,
+      "steady_ms": 5.4987734999940585,
+      "max_abs_diff": 1.1920928955078125e-07
+    }
+  ]
+}

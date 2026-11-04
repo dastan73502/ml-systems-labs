@@ -1,0 +1,157 @@
+{
+  "tensors": [
+    {
+      "tensor": "a",
+      "shape": [
+        4096,
+        4096
+      ],
+      "dtype": "torch.float32",
+      "stride": [
+        4096,
+        1
+      ],
+      "contiguous": true,
+      "element_size": 4,
+      "nbytes": 67108864,
+      "shares_storage": null
+    },
+    {
+      "tensor": "a.t()",
+      "shape": [
+        4096,
+        4096
+      ],
+      "dtype": "torch.float32",
+      "stride": [
+        1,
+        4096
+      ],
+      "contiguous": false,
+      "element_size": 4,
+      "nbytes": 67108864,
+      "shares_storage": true
+    },
+    {
+      "tensor": "a.t().contiguous()",
+      "shape": [
+        4096,
+        4096
+      ],
+      "dtype": "torch.float32",
+      "stride": [
+        4096,
+        1
+      ],
+      "contiguous": true,
+      "element_size": 4,
+      "nbytes": 67108864,
+      "shares_storage": false
+    },
+    {
+      "tensor": "a[:, ::2]",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "stride": [
+        4096,
+        2
+      ],
+      "contiguous": false,
+      "element_size": 4,
+      "nbytes": 33554432,
+      "shares_storage": true
+    },
+    {
+      "tensor": "a.to(float16)",
+      "shape": [
+        4096,
+        4096
+      ],
+      "dtype": "torch.float16",
+      "stride": [
+        4096,
+        1
+      ],
+      "contiguous": true,
+      "element_size": 2,
+      "nbytes": 33554432,
+      "shares_storage": null
+    },
+    {
+      "tensor": "a.to(float64)",
+      "shape": [
+        4096,
+        4096
+      ],
+      "dtype": "torch.float64",
+      "stride": [
+        4096,
+        1
+      ],
+      "contiguous": true,
+      "element_size": 8,
+      "nbytes": 134217728,
+      "shares_storage": null
+    }
+  ],
+  "ops": [
+    {
+      "op": "elementwise x + 1",
+      "contiguous_ms": 20.958837000080166,
+      "non_contiguous_ms": 22.016354500010493,
+      "slowdown": 1.0504568788776916
+    },
+    {
+      "op": "x * y (same layout)",
+      "contiguous_ms": 22.279418000039186,
+      "non_contiguous_ms": 22.423594999963825,
+      "slowdown": 1.0064713090765829
+    },
+    {
+      "op": "x + y (mixed layout)",
+      "contiguous_ms": 22.473271999956523,
+      "non_contiguous_ms": 130.41532900001584,
+      "slowdown": 5.803130447594286
+    },
+    {
+      "op": "sum over last dim",
+      "contiguous_ms": 3.2723835000751933,
+      "non_contiguous_ms": 5.1820999999563355,
+      "slowdown": 1.5835857868850824
+    },
+    {
+      "op": "copy to new tensor (clone)",
+      "contiguous_ms": 20.142668499943284,
+      "non_contiguous_ms": 23.28600999999253,
+      "slowdown": 1.1560538763797903
+    },
+    {
+      "op": "matmul x @ v",
+      "contiguous_ms": 146.52607999994416,
+      "non_contiguous_ms": 149.29499649986155,
+      "slowdown": 1.0188970898553926
+    },
+    {
+      "op": "view(-1)",
+      "contiguous_ms": 0.0012570001217682147,
+      "non_contiguous_ms": null,
+      "note": "RuntimeError: view needs compatible strides, use reshape or .contiguous()"
+    },
+    {
+      "op": "reshape(-1)",
+      "contiguous_ms": 0.0011165000159962801,
+      "non_contiguous_ms": 58.39533850007683,
+      "slowdown": 52302.13852524601
+    },
+    {
+      "op": ".contiguous()",
+      "contiguous_ms": 0.0001669999392106547,
+      "non_contiguous_ms": 55.0872145000767,
+      "slowdown": 329863.67995373555
+    }
+  ],
+  "N": 4096
+}

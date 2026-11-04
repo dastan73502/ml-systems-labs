@@ -1,0 +1,52 @@
+{
+  "expression": {
+    "value_engine": -1.1013665305171463,
+    "value_torch": -1.1013665305171463,
+    "rows": [
+      {
+        "param": "a",
+        "engine": -2.8994567954578683,
+        "torch": -2.8994567954578683,
+        "numeric": -2.8994567951023953,
+        "abs_err_torch": 0.0,
+        "abs_err_numeric": 3.55472984381322e-10
+      },
+      {
+        "param": "b",
+        "engine": 1.4761813058343671,
+        "torch": 1.4761813058343676,
+        "numeric": 1.4761813060815143,
+        "abs_err_torch": 4.440892098500626e-16,
+        "abs_err_numeric": 2.4714719160101595e-10
+      },
+      {
+        "param": "c",
+        "engine": 1.1896774854028884,
+        "torch": 1.1896774854028886,
+        "numeric": 1.1896774851916092,
+        "abs_err_torch": 2.220446049250313e-16,
+        "abs_err_numeric": 2.1127921634445102e-10
+      }
+    ]
+  },
+  "accumulation": {
+    "reused_node": {
+      "engine": 9.0,
+      "torch": 9.0,
+      "expected": 9.0
+    },
+    "two_backward_calls": {
+      "engine_after_1": 4.0,
+      "engine_after_2": 8.0,
+      "torch_after_2": 8.0
+    }
+  },
+  "mlp": {
+    "params": 105,
+    "loss_engine": 0.6134271493036713,
+    "loss_torch": 0.6134271493036715,
+    "max_abs_err_torch": 4.163336342344337e-17,
+    "max_abs_err_numeric": 1.5342532279360999e-10,
+    "max_rel_err_numeric": 9.34720762164503e-08
+  }
+}

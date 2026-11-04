@@ -36,3 +36,13 @@ python src/cost.py
 python src/train.py
 python src/plot.py
 ```
+
+## Lab 05
+
+```
+cd lab05
+python src/gradcheck.py
+python src/train_moons.py
+python src/exec_modes.py
+python src/contiguity.py
+```
