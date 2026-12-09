@@ -1,0 +1,24 @@
+{
+  "raw": {
+    "origin": "local:../data/adult-all.csv",
+    "rows": 48842,
+    "columns": 15,
+    "snapshot": "data/raw/adult_raw.csv",
+    "sha256": "59129c4c3c4a4518e5b61acffd00fa5d60448a67f99f70fff4d2e5227e2a54c3"
+  },
+  "validation_failed_checks": 0,
+  "train_duplicates_dropped": 23,
+  "rows": {
+    "train": 29041,
+    "val": 5125,
+    "test": 14653
+  },
+  "positive_rate": {
+    "train": 0.23935126200888399,
+    "val": 0.23941463414634145,
+    "test": 0.23926840919948134
+  },
+  "n_features": 107,
+  "processed_sha256": "a5b1c7298563513f77567c3e33133b8834b63394bf40c596f0282953abd49c79",
+  "seed": 42
+}

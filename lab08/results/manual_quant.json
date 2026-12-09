@@ -1,0 +1,72 @@
+{
+  "tensor": "baseline fc1.weight",
+  "shape": [
+    312,
+    3136
+  ],
+  "w_absmax": 0.5355739593505859,
+  "w_std": 0.04036307334899902,
+  "fp32_test_acc": 0.9184,
+  "rows": [
+    {
+      "bits": 8,
+      "scaling": "per-tensor",
+      "levels_used": 179,
+      "mse": 1.4913196082488867e-06,
+      "sqnr_db": 30.395324230194092,
+      "max_abs_err": 0.002108559012413025,
+      "zeroed_fraction": 0.0688008964061737,
+      "test_acc": 0.9185
+    },
+    {
+      "bits": 8,
+      "scaling": "per-channel",
+      "levels_used": 255,
+      "mse": 2.4819439659040654e-07,
+      "sqnr_db": 38.183112144470215,
+      "max_abs_err": 0.0021065366454422474,
+      "zeroed_fraction": 0.015167124569416046,
+      "test_acc": 0.9186
+    },
+    {
+      "bits": 4,
+      "scaling": "per-tensor",
+      "levels_used": 13,
+      "mse": 0.0003545286017470062,
+      "sqnr_db": 6.634519696235657,
+      "max_abs_err": 0.03825521841645241,
+      "zeroed_fraction": 0.7636616826057434,
+      "test_acc": 0.9209
+    },
+    {
+      "bits": 4,
+      "scaling": "per-channel",
+      "levels_used": 15,
+      "mse": 8.169127249857411e-05,
+      "sqnr_db": 13.009276390075684,
+      "max_abs_err": 0.038245607167482376,
+      "zeroed_fraction": 0.2629237473011017,
+      "test_acc": 0.9197
+    },
+    {
+      "bits": 2,
+      "scaling": "per-tensor",
+      "levels_used": 3,
+      "mse": 0.0016258849063888192,
+      "sqnr_db": 0.02013447228819132,
+      "max_abs_err": 0.2677289545536041,
+      "zeroed_fraction": 0.9997945427894592,
+      "test_acc": 0.149
+    },
+    {
+      "bits": 2,
+      "scaling": "per-channel",
+      "levels_used": 3,
+      "mse": 0.0014158240519464016,
+      "sqnr_db": 0.6209396570920944,
+      "max_abs_err": 0.2596626579761505,
+      "zeroed_fraction": 0.8834747672080994,
+      "test_acc": 0.7987
+    }
+  ]
+}

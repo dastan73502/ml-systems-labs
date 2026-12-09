@@ -1,0 +1,31 @@
+# Individual project: income classifier on UCI Adult.
+# Data cleaning reuses the Lab 4 pipeline and its schema (../lab04/config.yaml);
+# only the keys below are project-specific.
+base_config: ../lab04/config.yaml
+seed: 42
+
+paths:
+  raw: data/raw/adult_raw.csv          # relative to project/, git-ignored
+  processed: data/processed/adult.npz  # git-ignored
+  artifacts: artifacts                  # committed: preprocessor + model
+  results: results
+
+split:
+  test_size: 0.3            # same stratified 70/30 split as Lab 4
+  val_size_of_train: 0.15   # validation carved from train for early stopping and the decision threshold
+
+model:
+  hidden: [128, 64]
+  dropout: 0.1
+
+train:
+  epochs: 30
+  batch_size: 256
+  lr: 0.001
+  weight_decay: 0.0001
+  patience: 5               # early stopping on validation F1
+
+constraints:                # from the proposal
+  latency_ms_p95: 50        # single request, preprocessing + model, laptop CPU
+  size_mb: 5                # model + preprocessor on disk
+  min_test_f1: 0.68         # must beat the Lab 4 LogisticRegression (F1 0.670)
