@@ -1,0 +1,27 @@
+student_plain epoch 1/10 loss 0.5380 val acc 0.8436 (8.9 s)
+student_plain epoch 2/10 loss 0.3481 val acc 0.8668 (8.4 s)
+student_plain epoch 3/10 loss 0.2967 val acc 0.8898 (9.6 s)
+student_plain epoch 4/10 loss 0.2684 val acc 0.8902 (8.3 s)
+student_plain epoch 5/10 loss 0.2464 val acc 0.8962 (8.1 s)
+student_plain epoch 6/10 loss 0.2280 val acc 0.9052 (7.7 s)
+student_plain epoch 7/10 loss 0.2128 val acc 0.9090 (8.0 s)
+student_plain epoch 8/10 loss 0.1987 val acc 0.9044 (8.7 s)
+student_plain epoch 9/10 loss 0.1890 val acc 0.9104 (7.9 s)
+student_plain epoch 10/10 loss 0.1790 val acc 0.9090 (8.0 s)
+student_plain: test acc 0.9080, 105,866 params
+student_distilled epoch 1/10 loss 2.0638 val acc 0.8620 (8.0 s)
+student_distilled epoch 2/10 loss 0.8749 val acc 0.8720 (7.5 s)
+student_distilled epoch 3/10 loss 0.6319 val acc 0.8876 (8.1 s)
+student_distilled epoch 4/10 loss 0.5034 val acc 0.8934 (7.8 s)
+student_distilled epoch 5/10 loss 0.4258 val acc 0.8982 (8.5 s)
+student_distilled epoch 6/10 loss 0.3771 val acc 0.9012 (8.4 s)
+student_distilled epoch 7/10 loss 0.3390 val acc 0.9072 (8.5 s)
+student_distilled epoch 8/10 loss 0.3104 val acc 0.9060 (8.2 s)
+student_distilled epoch 9/10 loss 0.2891 val acc 0.9132 (8.4 s)
+student_distilled epoch 10/10 loss 0.2694 val acc 0.9138 (8.0 s)
+student_distilled: test acc 0.9100, 105,866 params
+| model | test acc | params | size, KB | MACs | latency b1, ms | latency b64, ms |
+|---|---:|---:|---:|---:|---:|---:|
+| teacher | 0.9184 | 1,000,690 | 3912 | 4.82M | 0.825 | 12.11 |
+| student_plain | 0.9080 | 105,866 | 417 | 1.12M | 0.149 | 6.35 |
+| student_distilled | 0.9100 | 105,866 | 417 | 1.12M | 0.129 | 5.43 |

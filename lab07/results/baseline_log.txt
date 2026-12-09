@@ -1,0 +1,10 @@
+baseline epoch 1/8 loss 0.4463 val acc 0.8690 (18.4 s)
+baseline epoch 2/8 loss 0.2839 val acc 0.8866 (19.1 s)
+baseline epoch 3/8 loss 0.2342 val acc 0.9050 (18.5 s)
+baseline epoch 4/8 loss 0.2039 val acc 0.9004 (19.3 s)
+baseline epoch 5/8 loss 0.1777 val acc 0.9158 (19.0 s)
+baseline epoch 6/8 loss 0.1529 val acc 0.9220 (17.8 s)
+baseline epoch 7/8 loss 0.1355 val acc 0.9174 (19.0 s)
+baseline epoch 8/8 loss 0.1167 val acc 0.9246 (18.9 s)
+params per tensor: {'conv1.weight': 288, 'conv1.bias': 32, 'conv2.weight': 18432, 'conv2.bias': 64, 'fc1.weight': 978432, 'fc1.bias': 312, 'fc2.weight': 3120, 'fc2.bias': 10}
+baseline: test acc 0.9184, params 1,000,690, size 4.01 MB, latency b1 0.408 ms, b64 9.24 ms, MACs 4,820,016

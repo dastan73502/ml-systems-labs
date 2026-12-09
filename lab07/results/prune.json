@@ -1,0 +1,211 @@
+{
+  "baseline_acc": 0.9184,
+  "unstructured": [
+    {
+      "scope": "global",
+      "target_sparsity": 0,
+      "acc_before_ft": 0.9184,
+      "acc_after_ft": 0.9258,
+      "nonzero_params": 1000690,
+      "param_sparsity": 0.0,
+      "layer_sparsity": {
+        "conv1.weight": 0.0,
+        "conv2.weight": 0.0,
+        "fc1.weight": 0.0,
+        "fc2.weight": 0.0
+      }
+    },
+    {
+      "scope": "global",
+      "target_sparsity": 0.25,
+      "acc_before_ft": 0.9189,
+      "acc_after_ft": 0.9168,
+      "nonzero_params": 750622,
+      "param_sparsity": 0.2498955720552819,
+      "layer_sparsity": {
+        "conv1.weight": 0.01388888888888884,
+        "conv2.weight": 0.07980685763888884,
+        "fc1.weight": 0.2537294364861329,
+        "fc2.weight": 0.10769230769230764
+      }
+    },
+    {
+      "scope": "global",
+      "target_sparsity": 0.5,
+      "acc_before_ft": 0.919,
+      "acc_after_ft": 0.9259,
+      "nonzero_params": 500554,
+      "param_sparsity": 0.4997911441105637,
+      "layer_sparsity": {
+        "conv1.weight": 0.02777777777777779,
+        "conv2.weight": 0.16856553819444442,
+        "fc1.weight": 0.5072616185897436,
+        "fc2.weight": 0.22435897435897434
+      }
+    },
+    {
+      "scope": "global",
+      "target_sparsity": 0.75,
+      "acc_before_ft": 0.9135,
+      "acc_after_ft": 0.9274,
+      "nonzero_params": 250486,
+      "param_sparsity": 0.7496867161658456,
+      "layer_sparsity": {
+        "conv1.weight": 0.06597222222222221,
+        "conv2.weight": 0.36990017361111116,
+        "fc1.weight": 0.7581896340266876,
+        "fc2.weight": 0.4903846153846154
+      }
+    },
+    {
+      "scope": "global",
+      "target_sparsity": 0.9,
+      "acc_before_ft": 0.8818,
+      "acc_after_ft": 0.9267,
+      "nonzero_params": 100446,
+      "param_sparsity": 0.8996232599506341,
+      "layer_sparsity": {
+        "conv1.weight": 0.11458333333333337,
+        "conv2.weight": 0.6263020833333333,
+        "fc1.weight": 0.9058462928440607,
+        "fc2.weight": 0.7557692307692307
+      }
+    },
+    {
+      "scope": "global",
+      "target_sparsity": 0.95,
+      "acc_before_ft": 0.7602,
+      "acc_after_ft": 0.9206,
+      "nonzero_params": 50432,
+      "param_sparsity": 0.9496027740858808,
+      "layer_sparsity": {
+        "conv1.weight": 0.17361111111111116,
+        "conv2.weight": 0.7628038194444444,
+        "fc1.weight": 0.9541020735217164,
+        "fc2.weight": 0.841025641025641
+      }
+    },
+    {
+      "scope": "layer",
+      "target_sparsity": 0,
+      "acc_before_ft": 0.9184,
+      "acc_after_ft": 0.928,
+      "nonzero_params": 1000690,
+      "param_sparsity": 0.0,
+      "layer_sparsity": {
+        "conv1.weight": 0.0,
+        "conv2.weight": 0.0,
+        "fc1.weight": 0.0,
+        "fc2.weight": 0.0
+      }
+    },
+    {
+      "scope": "layer",
+      "target_sparsity": 0.25,
+      "acc_before_ft": 0.9142,
+      "acc_after_ft": 0.9262,
+      "nonzero_params": 750622,
+      "param_sparsity": 0.2498955720552819,
+      "layer_sparsity": {
+        "conv1.weight": 0.25,
+        "conv2.weight": 0.25,
+        "fc1.weight": 0.25,
+        "fc2.weight": 0.25
+      }
+    },
+    {
+      "scope": "layer",
+      "target_sparsity": 0.5,
+      "acc_before_ft": 0.8,
+      "acc_after_ft": 0.9214,
+      "nonzero_params": 500554,
+      "param_sparsity": 0.4997911441105637,
+      "layer_sparsity": {
+        "conv1.weight": 0.5,
+        "conv2.weight": 0.5,
+        "fc1.weight": 0.5,
+        "fc2.weight": 0.5
+      }
+    },
+    {
+      "scope": "layer",
+      "target_sparsity": 0.75,
+      "acc_before_ft": 0.4162,
+      "acc_after_ft": 0.9159,
+      "nonzero_params": 250486,
+      "param_sparsity": 0.7496867161658456,
+      "layer_sparsity": {
+        "conv1.weight": 0.75,
+        "conv2.weight": 0.75,
+        "fc1.weight": 0.75,
+        "fc2.weight": 0.75
+      }
+    },
+    {
+      "scope": "layer",
+      "target_sparsity": 0.9,
+      "acc_before_ft": 0.1579,
+      "acc_after_ft": 0.8801,
+      "nonzero_params": 100447,
+      "param_sparsity": 0.8996222606401583,
+      "layer_sparsity": {
+        "conv1.weight": 0.8993055555555556,
+        "conv2.weight": 0.8999565972222222,
+        "fc1.weight": 0.8999991823652538,
+        "fc2.weight": 0.9
+      }
+    },
+    {
+      "scope": "layer",
+      "target_sparsity": 0.95,
+      "acc_before_ft": 0.1068,
+      "acc_after_ft": 0.8513,
+      "nonzero_params": 50433,
+      "param_sparsity": 0.949601774775405,
+      "layer_sparsity": {
+        "conv1.weight": 0.9479166666666666,
+        "conv2.weight": 0.9499782986111112,
+        "fc1.weight": 0.9499995911826269,
+        "fc2.weight": 0.95
+      }
+    }
+  ],
+  "structured": [
+    {
+      "filter_ratio": 0.1,
+      "spec": {
+        "c1": 29,
+        "c2": 58,
+        "hidden": 281
+      },
+      "params": 817189,
+      "param_reduction": 0.18337447161458598,
+      "acc_before_ft": 0.9146,
+      "acc_after_ft": 0.9251
+    },
+    {
+      "filter_ratio": 0.25,
+      "spec": {
+        "c1": 24,
+        "c2": 48,
+        "hidden": 234
+      },
+      "params": 563608,
+      "param_reduction": 0.43678062137125384,
+      "acc_before_ft": 0.8842,
+      "acc_after_ft": 0.9236
+    },
+    {
+      "filter_ratio": 0.5,
+      "spec": {
+        "c1": 16,
+        "c2": 32,
+        "hidden": 156
+      },
+      "params": 251134,
+      "param_reduction": 0.7490391629775455,
+      "acc_before_ft": 0.839,
+      "acc_after_ft": 0.9226
+    }
+  ]
+}
