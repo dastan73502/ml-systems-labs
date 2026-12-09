@@ -46,3 +46,68 @@ python src/train_moons.py
 python src/exec_modes.py
 python src/contiguity.py
 ```
+
+## Lab 06
+
+```
+cd lab06
+python src/train.py
+python src/profile_epoch.py
+python src/profile_epoch.py --set data.num_workers=2
+python src/studies.py all
+```
+
+## Lab 07
+
+```
+cd lab07
+python src/baseline.py
+python src/prune.py
+python src/latency_size.py
+python src/distill.py
+python src/summary.py
+```
+
+## Lab 08
+
+```
+cd lab08
+python src/manual_quant.py
+python src/ptq.py
+python src/export_onnx.py
+python src/compare.py
+```
+
+## Lab 09
+
+```
+cd lab09
+python src/latency.py
+python src/scaling.py throughput
+python src/scaling.py threads
+python src/roofline.py
+python src/runtimes.py
+python src/energy.py
+```
+
+## Lab 10
+
+```
+cd lab10
+pip install -r requirements.txt
+python scripts/build_artifacts.py      # needs torch, outputs are committed
+uvicorn service.app:app --port 8000
+python -m pytest
+python loadtest/run_loadtest.py
+python scripts/simulate_drift.py
+```
+
+## Individual project
+
+```
+cd project
+python data_pipeline.py                # or --raw-csv adult-all.csv
+python train_baseline.py
+uvicorn serve:app --port 8001
+python -m pytest tests
+```

@@ -1,0 +1,9 @@
+{
+  "model": "distilled student CNN (Lab 7), fp32, exported to ONNX in Lab 8",
+  "source": "lab08/results/models/student_distilled.onnx",
+  "sha256": "7610963c45e944199cc5d10e83a9af14c4e1f03a25fa7c3ce5dc31a66c67e81b",
+  "lab8_test_accuracy_10k": 0.91,
+  "regression_threshold": 0.89,
+  "input": "float32 [1, 1, 28, 28], normalized (x/255 - 0.2860) / 0.3530",
+  "output": "10 logits -> softmax probabilities"
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "time": 1796837038.091637,
+    "n_requests": 500,
+    "features": {
+      "input_mean": {
+        "ks_stat": 0.038181818181818095,
+        "ks_p": 0.4549260597069209,
+        "psi": 0.015189806620748088,
+        "current_mean": 0.02567571053152642,
+        "reference_mean": -0.0012303730472922325,
+        "alert": false
+      },
+      "input_std": {
+        "ks_stat": 0.03350909090909089,
+        "ks_p": 0.622327924613786,
+        "psi": 0.012893309003348827,
+        "current_mean": 0.9158516196608544,
+        "reference_mean": 0.9064478874206543,
+        "alert": false
+      }
+    },
+    "alert": false,
+    "status": "ok",
+    "phase": "normal",
+    "mean_confidence": 0.9480748823710801
+  },
+  {
+    "time": 1796837039.2608535,
+    "n_requests": 500,
+    "features": {
+      "input_mean": {
+        "ks_stat": 0.4984,
+        "ks_p": 3.572710695686086e-114,
+        "psi": 3.0194063654050733,
+        "current_mean": 0.4727365189893171,
+        "reference_mean": -0.0012303730472922325,
+        "alert": true
+      },
+      "input_std": {
+        "ks_stat": 0.1764181818181818,
+        "ks_p": 6.024399573480092e-14,
+        "psi": 0.8081768702740348,
+        "current_mean": 0.8732151125073433,
+        "reference_mean": 0.9064478874206543,
+        "alert": true
+      }
+    },
+    "alert": true,
+    "status": "DRIFT ALERT",
+    "phase": "shifted",
+    "mean_confidence": 0.8580746517595716
+  },
+  {
+    "policy": {
+      "today (1st drift day)": {
+        "retrain": false,
+        "reasons": []
+      },
+      "after 3 drift days": {
+        "retrain": true,
+        "reasons": [
+          "drift alert on 3 consecutive days"
+        ]
+      },
+      "labelled sample shows -6 points": {
+        "retrain": true,
+        "reasons": [
+          "accuracy dropped 0.060 (> 0.05)"
+        ]
+      }
+    }
+  }
+]
