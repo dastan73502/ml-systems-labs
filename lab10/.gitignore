@@ -3,3 +3,4 @@ results/loadtest_requests.jsonl
 results/locust_*_failures.csv
 results/locust_*_exceptions.csv
 results/locust_*_stats_history.csv
+!tests/data/
