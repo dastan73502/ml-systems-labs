@@ -1,0 +1,22 @@
+[
+  {
+    "num_workers": 0,
+    "loader_only_samples_per_s": 15837.523288577857
+  },
+  {
+    "num_workers": 1,
+    "loader_only_samples_per_s": 11445.380962903477
+  },
+  {
+    "num_workers": 2,
+    "loader_only_samples_per_s": 21966.319753632357
+  },
+  {
+    "num_workers": 4,
+    "loader_only_samples_per_s": 20972.3097599002
+  },
+  {
+    "num_workers": 8,
+    "loader_only_samples_per_s": 20195.428451262374
+  }
+]

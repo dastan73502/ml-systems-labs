@@ -1,0 +1,112 @@
+{
+  "run_name": "accum_direct_256",
+  "status": "finished",
+  "mlflow_run_id": "0f33acd351734a5eab2ec0ddb5572786",
+  "test_acc": 0.8881,
+  "train_samples_per_s": 5639.913159651601,
+  "peak_rss_mb": 1145.984375,
+  "threads": 2,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6174858229030262,
+      "train_acc": 0.7859818181818182,
+      "val_loss": 0.420390087890625,
+      "val_acc": 0.8552,
+      "lr": 0.001,
+      "epoch_time_s": 9.782344751999972,
+      "samples_per_s": 5622.373918968191,
+      "optimizer_steps": 215
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.381835680029609,
+      "train_acc": 0.863909090909091,
+      "val_loss": 0.3648454345703125,
+      "val_acc": 0.8692,
+      "lr": 0.001,
+      "epoch_time_s": 9.981081865000078,
+      "samples_per_s": 5510.424695830262,
+      "optimizer_steps": 215
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3385041206966747,
+      "train_acc": 0.8802545454545454,
+      "val_loss": 0.36776376953125,
+      "val_acc": 0.8696,
+      "lr": 0.001,
+      "epoch_time_s": 9.491387697000164,
+      "samples_per_s": 5794.726941496999,
+      "optimizer_steps": 215
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.31141585483551026,
+      "train_acc": 0.8898909090909091,
+      "val_loss": 0.31525232543945314,
+      "val_acc": 0.886,
+      "lr": 0.001,
+      "epoch_time_s": 10.034835335000025,
+      "samples_per_s": 5480.907076588303,
+      "optimizer_steps": 215
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.2936925581975417,
+      "train_acc": 0.8950545454545454,
+      "val_loss": 0.30942257690429686,
+      "val_acc": 0.8916,
+      "lr": 0.001,
+      "epoch_time_s": 9.46996636200015,
+      "samples_per_s": 5807.834779719688,
+      "optimizer_steps": 215
+    }
+  ],
+  "config": {
+    "seed": 42,
+    "run_name": "accum_direct_256",
+    "data": {
+      "root": "../data",
+      "val_size": 5000,
+      "batch_size": 256,
+      "eval_batch_size": 1000,
+      "num_workers": 0
+    },
+    "model": {
+      "name": "CNN"
+    },
+    "optim": {
+      "name": "adam",
+      "lr": 0.001,
+      "momentum": 0.9,
+      "weight_decay": 0.0
+    },
+    "scheduler": {
+      "name": "none",
+      "step_size": 4,
+      "gamma": 0.1,
+      "factor": 0.5,
+      "patience": 1
+    },
+    "train": {
+      "epochs": 5,
+      "grad_accum": 1,
+      "interrupt_after_epoch": null,
+      "max_batches": null
+    },
+    "checkpoint": {
+      "dir": "checkpoints",
+      "resume": null
+    },
+    "mlflow": {
+      "enabled": true,
+      "tracking_uri": "mlflow.db",
+      "artifact_dir": "mlruns",
+      "experiment": "lab06-training"
+    },
+    "output": {
+      "summary_dir": "results/runs"
+    }
+  }
+}

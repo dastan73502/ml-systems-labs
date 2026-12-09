@@ -1,0 +1,68 @@
+{
+  "run_name": "workers_0",
+  "status": "finished",
+  "mlflow_run_id": "5755bd232a964cf0b3b41b9319c9c0bd",
+  "test_acc": 0.8389,
+  "train_samples_per_s": 5898.429593000221,
+  "peak_rss_mb": 1083.52734375,
+  "threads": 2,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5294811573245308,
+      "train_acc": 0.8132363636363636,
+      "val_loss": 0.43889033203125,
+      "val_acc": 0.8478,
+      "lr": 0.001,
+      "epoch_time_s": 9.324515810999856,
+      "samples_per_s": 5898.429593000221,
+      "optimizer_steps": 430
+    }
+  ],
+  "config": {
+    "seed": 42,
+    "run_name": "workers_0",
+    "data": {
+      "root": "../data",
+      "val_size": 5000,
+      "batch_size": 128,
+      "eval_batch_size": 1000,
+      "num_workers": 0
+    },
+    "model": {
+      "name": "CNN"
+    },
+    "optim": {
+      "name": "adam",
+      "lr": 0.001,
+      "momentum": 0.9,
+      "weight_decay": 0.0
+    },
+    "scheduler": {
+      "name": "none",
+      "step_size": 4,
+      "gamma": 0.1,
+      "factor": 0.5,
+      "patience": 1
+    },
+    "train": {
+      "epochs": 1,
+      "grad_accum": 1,
+      "interrupt_after_epoch": null,
+      "max_batches": null
+    },
+    "checkpoint": {
+      "dir": "checkpoints",
+      "resume": null
+    },
+    "mlflow": {
+      "enabled": true,
+      "tracking_uri": "mlflow.db",
+      "artifact_dir": "mlruns",
+      "experiment": "lab06-training"
+    },
+    "output": {
+      "summary_dir": "results/runs"
+    }
+  }
+}

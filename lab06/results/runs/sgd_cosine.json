@@ -1,0 +1,167 @@
+{
+  "run_name": "sgd_cosine",
+  "status": "finished",
+  "mlflow_run_id": "9693ea462937430db3e29ffb115b50be",
+  "test_acc": 0.9168,
+  "train_samples_per_s": 5659.634824031728,
+  "peak_rss_mb": 1086.96484375,
+  "threads": 2,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.4698930462100289,
+      "train_acc": 0.8342727272727273,
+      "val_loss": 0.3749774169921875,
+      "val_acc": 0.8734,
+      "lr": 0.05,
+      "epoch_time_s": 9.847854873000188,
+      "samples_per_s": 5584.972637116456,
+      "optimizer_steps": 430
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.30255834135358983,
+      "train_acc": 0.8916363636363637,
+      "val_loss": 0.3241467590332031,
+      "val_acc": 0.8796,
+      "lr": 0.048776412907378844,
+      "epoch_time_s": 9.046737711000105,
+      "samples_per_s": 6079.539581779233,
+      "optimizer_steps": 430
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.26714270847493954,
+      "train_acc": 0.9036181818181818,
+      "val_loss": 0.2948642822265625,
+      "val_acc": 0.8974,
+      "lr": 0.04522542485937369,
+      "epoch_time_s": 9.391661399000213,
+      "samples_per_s": 5856.258830397677,
+      "optimizer_steps": 430
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.24488785777308725,
+      "train_acc": 0.9108727272727273,
+      "val_loss": 0.276528369140625,
+      "val_acc": 0.9008,
+      "lr": 0.03969463130731184,
+      "epoch_time_s": 9.778126667999913,
+      "samples_per_s": 5624.799296167236,
+      "optimizer_steps": 430
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.2252509697047147,
+      "train_acc": 0.9184181818181818,
+      "val_loss": 0.27624996032714844,
+      "val_acc": 0.8986,
+      "lr": 0.03272542485937369,
+      "epoch_time_s": 9.774987650999947,
+      "samples_per_s": 5626.605573703584,
+      "optimizer_steps": 430
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.20607736618302086,
+      "train_acc": 0.9262181818181818,
+      "val_loss": 0.25743745727539064,
+      "val_acc": 0.904,
+      "lr": 0.025000000000000005,
+      "epoch_time_s": 10.051156781000145,
+      "samples_per_s": 5472.006973761203,
+      "optimizer_steps": 430
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.1906972966042432,
+      "train_acc": 0.9314363636363636,
+      "val_loss": 0.2510950164794922,
+      "val_acc": 0.9112,
+      "lr": 0.01727457514062632,
+      "epoch_time_s": 9.676673860000164,
+      "samples_per_s": 5683.771179614714,
+      "optimizer_steps": 430
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.17611183003945785,
+      "train_acc": 0.9361636363636363,
+      "val_loss": 0.2439171630859375,
+      "val_acc": 0.9126,
+      "lr": 0.010305368692688176,
+      "epoch_time_s": 9.58787211899994,
+      "samples_per_s": 5736.413598071306,
+      "optimizer_steps": 430
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.16451911791671406,
+      "train_acc": 0.9414363636363636,
+      "val_loss": 0.23660288391113282,
+      "val_acc": 0.9134,
+      "lr": 0.0047745751406263175,
+      "epoch_time_s": 10.128159045000075,
+      "samples_per_s": 5430.404455106935,
+      "optimizer_steps": 430
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.15699322940436278,
+      "train_acc": 0.9447272727272727,
+      "val_loss": 0.23628212890625,
+      "val_acc": 0.9148,
+      "lr": 0.001223587092621162,
+      "epoch_time_s": 9.896184661000007,
+      "samples_per_s": 5557.697424215432,
+      "optimizer_steps": 430
+    }
+  ],
+  "config": {
+    "seed": 42,
+    "run_name": "sgd_cosine",
+    "data": {
+      "root": "../data",
+      "val_size": 5000,
+      "batch_size": 128,
+      "eval_batch_size": 1000,
+      "num_workers": 0
+    },
+    "model": {
+      "name": "CNN"
+    },
+    "optim": {
+      "name": "sgd",
+      "lr": 0.05,
+      "momentum": 0.9,
+      "weight_decay": 0.0
+    },
+    "scheduler": {
+      "name": "cosine",
+      "step_size": 4,
+      "gamma": 0.1,
+      "factor": 0.5,
+      "patience": 1
+    },
+    "train": {
+      "epochs": 10,
+      "grad_accum": 1,
+      "interrupt_after_epoch": null,
+      "max_batches": null
+    },
+    "checkpoint": {
+      "dir": "checkpoints",
+      "resume": null
+    },
+    "mlflow": {
+      "enabled": true,
+      "tracking_uri": "mlflow.db",
+      "artifact_dir": "mlruns",
+      "experiment": "lab06-training"
+    },
+    "output": {
+      "summary_dir": "results/runs"
+    }
+  }
+}

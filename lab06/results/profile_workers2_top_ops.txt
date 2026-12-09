@@ -1,0 +1,21 @@
+op                                                      self CPU, s   self %     calls
+aten::max_pool2d_with_indices                                 4.722    24.2%       860
+aten::mkldnn_convolution                                      4.518    23.2%       860
+aten::convolution_backward                                    3.369    17.3%       860
+enumerate(DataLoader)#_MultiProcessingDataLoaderIter._        1.236     6.3%       431
+aten::clamp_min                                               1.081     5.5%       860
+aten::threshold_backward                                      0.764     3.9%       860
+aten::max_pool2d_with_indices_backward                        0.594     3.0%       860
+aten::fill_                                                   0.454     2.3%      1720
+aten::addmm                                                   0.428     2.2%       430
+aten::mm                                                      0.235     1.2%       860
+aten::sqrt                                                    0.190     1.0%      2580
+aten::nll_loss_backward                                       0.173     0.9%       430
+aten::_log_softmax                                            0.168     0.9%       430
+Optimizer.step#Adam.step                                      0.161     0.8%       430
+aten::_log_softmax_backward_data                              0.091     0.5%       430
+aten::empty                                                   0.042     0.2%      5169
+aten::relu                                                    0.031     0.2%       860
+aten::convolution                                             0.030     0.2%       860
+autograd::engine::evaluate_function: MaxPool2DWithIndi        0.022     0.1%       860
+autograd::engine::evaluate_function: ConvolutionBackwa        0.020     0.1%       860

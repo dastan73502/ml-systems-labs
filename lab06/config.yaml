@@ -1,0 +1,46 @@
+# Single config object for lab06/src/train.py.
+# Any key can be overridden from the command line: --set optim.lr=0.01 train.epochs=10
+seed: 42
+run_name: baseline
+
+data:
+  root: ../data            # relative to lab06/, shared with the other labs (git-ignored)
+  val_size: 5000
+  batch_size: 128
+  eval_batch_size: 1000
+  num_workers: 0
+
+model:
+  name: CNN                # best model from Lab 3 (test acc 0.8956)
+
+optim:
+  name: adam               # adam | sgd
+  lr: 0.001
+  momentum: 0.9            # used by sgd only
+  weight_decay: 0.0
+
+scheduler:
+  name: none               # none | step | cosine | plateau
+  step_size: 4             # step
+  gamma: 0.1               # step
+  factor: 0.5              # plateau
+  patience: 1              # plateau
+
+train:
+  epochs: 5
+  grad_accum: 1            # optimizer step every N micro-batches
+  interrupt_after_epoch: null   # simulate a crash after this epoch (checkpoint is written first)
+  max_batches: null        # limit batches per epoch (used only by quick studies)
+
+checkpoint:
+  dir: checkpoints         # relative to lab06/, git-ignored
+  resume: null             # path to a checkpoint to resume from
+
+mlflow:
+  enabled: true
+  tracking_uri: mlflow.db  # SQLite backend, relative to lab06/, git-ignored; exported to results/mlflow_runs.csv
+  artifact_dir: mlruns     # run artifacts, git-ignored
+  experiment: lab06-training
+
+output:
+  summary_dir: results/runs
