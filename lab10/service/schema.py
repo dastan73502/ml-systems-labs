@@ -9,7 +9,7 @@ from typing import List
 from pydantic import BaseModel, Field
 
 HEIGHT = WIDTH = 28
-MEAN, STD = 0.2860, 0.3530
+MEAN, STD = 0.5, 0.5
 NORM_MIN = (0.0 - MEAN) / STD        # -0.8102
 NORM_MAX = (1.0 - MEAN) / STD        #  2.0227
 RANGE_TOL = 1e-3
