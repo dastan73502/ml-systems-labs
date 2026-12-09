@@ -1,0 +1,61 @@
+{
+  "env": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "logical_cpus": 2,
+    "os": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "torch": "2.15.0+cu132",
+    "onnxruntime": "1.29.0",
+    "torch_threads": 2
+  },
+  "rows": [
+    {
+      "run": "training",
+      "seconds": 15.694910481000079,
+      "energy_kwh": 7.592303434211475e-05,
+      "cpu_energy_kwh": 3.28836839337783e-05,
+      "ram_energy_kwh": 4.3039350408336454e-05,
+      "co2_kg": 4.468829801376874e-05,
+      "cpu_power_w": 7.151366564441473,
+      "ram_power_w": 10.0,
+      "carbon_intensity_g_per_kwh": 588.6,
+      "cpu_model": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+      "samples": 110000,
+      "description": "student CNN, 2 epochs, batch 128, Adam",
+      "joules_per_sample": 0.002484753851196483,
+      "mg_co2_per_sample": 0.00040625725467062496
+    },
+    {
+      "run": "inference_b1",
+      "seconds": 1.637497352000537,
+      "energy_kwh": 8.103263609813845e-06,
+      "cpu_energy_kwh": 3.573077323703729e-06,
+      "ram_energy_kwh": 4.530186286110115e-06,
+      "co2_kg": 4.7695809607364295e-06,
+      "cpu_power_w": 11.563108747501403,
+      "ram_power_w": 10.0,
+      "carbon_intensity_g_per_kwh": 588.6,
+      "cpu_model": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+      "samples": 10000,
+      "description": "10,000 test images, batch 1",
+      "joules_per_sample": 0.0029171748995329844,
+      "mg_co2_per_sample": 0.00047695809607364295
+    },
+    {
+      "run": "inference_b64",
+      "seconds": 0.7013851890005753,
+      "energy_kwh": 3.5270670878843094e-06,
+      "cpu_energy_kwh": 1.5653428906614156e-06,
+      "ram_energy_kwh": 1.961724197222894e-06,
+      "co2_kg": 2.0760316879287047e-06,
+      "cpu_power_w": 12.999832922416658,
+      "ram_power_w": 10.0,
+      "carbon_intensity_g_per_kwh": 588.6,
+      "cpu_model": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+      "samples": 10000,
+      "description": "10,000 test images, batch 64",
+      "joules_per_sample": 0.0012697441516383513,
+      "mg_co2_per_sample": 0.00020760316879287047
+    }
+  ]
+}

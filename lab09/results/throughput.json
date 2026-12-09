@@ -1,0 +1,69 @@
+{
+  "env": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "logical_cpus": 2,
+    "os": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "torch": "2.15.0+cu132",
+    "onnxruntime": "1.29.0",
+    "torch_threads": 2
+  },
+  "rows": [
+    {
+      "batch": 1,
+      "samples_per_s": 5944.7914353152,
+      "latency_p50_ms": 0.156156,
+      "latency_p95_ms": 0.210782,
+      "gain_vs_prev": null
+    },
+    {
+      "batch": 2,
+      "samples_per_s": 5835.860698705425,
+      "latency_p50_ms": 0.331873,
+      "latency_p95_ms": 0.419992,
+      "gain_vs_prev": 0.9816762727851698
+    },
+    {
+      "batch": 4,
+      "samples_per_s": 7236.975429871365,
+      "latency_p50_ms": 0.525015,
+      "latency_p95_ms": 0.617807,
+      "gain_vs_prev": 1.2400870760120697
+    },
+    {
+      "batch": 8,
+      "samples_per_s": 9258.481075352209,
+      "latency_p50_ms": 0.828756,
+      "latency_p95_ms": 1.109778,
+      "gain_vs_prev": 1.2793301794471859
+    },
+    {
+      "batch": 16,
+      "samples_per_s": 10827.096886053178,
+      "latency_p50_ms": 1.478278,
+      "latency_p95_ms": 1.561137,
+      "gain_vs_prev": 1.1694247466657262
+    },
+    {
+      "batch": 32,
+      "samples_per_s": 14088.122146167447,
+      "latency_p50_ms": 2.114749,
+      "latency_p95_ms": 2.793723,
+      "gain_vs_prev": 1.3011911036202999
+    },
+    {
+      "batch": 64,
+      "samples_per_s": 14866.750085550017,
+      "latency_p50_ms": 4.249361,
+      "latency_p95_ms": 4.9403,
+      "gain_vs_prev": 1.0552683978250705
+    },
+    {
+      "batch": 128,
+      "samples_per_s": 13965.081485503117,
+      "latency_p50_ms": 9.575776,
+      "latency_p95_ms": 13.615151,
+      "gain_vs_prev": 0.9393499860522111
+    }
+  ]
+}
