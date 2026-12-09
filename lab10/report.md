@@ -88,7 +88,19 @@ One uvicorn worker, ONNX Runtime with 1 intra-op thread, closed loop (each user 
 
 `.github/workflows/lab10-ci.yml` runs on every push and pull request (all branches): checkout → Python 3.11 → install `numpy scipy onnxruntime fastapi uvicorn httpx pytest` → `python -m pytest -v` in `lab10/`.
 
-CI_SECTION
+| run | branch / commit | result |
+|---|---|---|
+| [#48362040162](https://github.com/dastan73502/ml-systems-labs/actions/runs/48362040162) | `main`, 6c811a4 | **passed**: 29 tests |
+| [#48362366035](https://github.com/dastan73502/ml-systems-labs/actions/runs/48362366035) | `ci-failing-demo`, 7742bb4 | **failed** (deliberately): 2 tests |
+
+**Deliberately failing run.** The branch `ci-failing-demo` changes one line in `service/schema.py`: normalization `(0.2860, 0.3530)` → `(0.5, 0.5)`, a typical training/serving skew bug. The service still starts, answers every request with HTTP 200 and valid-looking probabilities. CI catches it twice:
+
+- `test_normalize_uint8_matches_training_transform` fails: preprocessing no longer equals the training transform;
+- `test_accuracy_on_fixed_1000_images` fails: accuracy drops to **0.868 < 0.890**. The model still gets most images right, so a manual smoke test would not have noticed.
+
+The bug stays on its branch and never reaches `main`.
+
+There was also an unplanned failing run on `main` ([#48361647233](https://github.com/dastan73502/ml-systems-labs/actions/runs/48361647233)). The repository-wide `.gitignore` rule `data/` had also excluded `lab10/tests/data/test_1000.npz`. The tests passed locally, where the file exists, but the clean CI checkout did not have it. Commit 6c811a4 adds the file and an exception in `lab10/.gitignore`. This is exactly the kind of "works on my machine" problem that CI is there to find.
 
 ## 6. Monitoring
 
