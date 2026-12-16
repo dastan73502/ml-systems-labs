@@ -1,0 +1,24 @@
+clean {'epoch': 1, 'train_loss': 0.44630784078511326, 'val_acc': 0.869, 'val_fgsm_0.03': 0.7386, 'time_s': 22.224125861000005}
+clean {'epoch': 2, 'train_loss': 0.28392566715153783, 'val_acc': 0.8866, 'val_fgsm_0.03': 0.6524, 'time_s': 23.21044796299998}
+clean {'epoch': 3, 'train_loss': 0.2342381799481132, 'val_acc': 0.905, 'val_fgsm_0.03': 0.6902, 'time_s': 22.423089268000012}
+clean {'epoch': 4, 'train_loss': 0.2038913637215441, 'val_acc': 0.9004, 'val_fgsm_0.03': 0.6572, 'time_s': 25.598126762999982}
+clean {'epoch': 5, 'train_loss': 0.17773781809481706, 'val_acc': 0.9158, 'val_fgsm_0.03': 0.6388, 'time_s': 23.70742435599999}
+clean {'epoch': 6, 'train_loss': 0.1528824281334877, 'val_acc': 0.922, 'val_fgsm_0.03': 0.5956, 'time_s': 188.21546833099995}
+clean {'epoch': 7, 'train_loss': 0.1355095034068281, 'val_acc': 0.9174, 'val_fgsm_0.03': 0.5802, 'time_s': 119.27955549399996}
+clean {'epoch': 8, 'train_loss': 0.11665091802640394, 'val_acc': 0.9246, 'val_fgsm_0.03': 0.5856, 'time_s': 21.69818258600003}
+adv {'epoch': 1, 'train_loss': 0.5515161703933369, 'val_acc': 0.869, 'val_fgsm_0.03': 0.8026, 'time_s': 34.59680931899993}
+adv {'epoch': 2, 'train_loss': 0.4035770967570218, 'val_acc': 0.878, 'val_fgsm_0.03': 0.7974, 'time_s': 40.072725225}
+adv {'epoch': 3, 'train_loss': 0.3542873213941401, 'val_acc': 0.8938, 'val_fgsm_0.03': 0.827, 'time_s': 39.93200992499999}
+adv {'epoch': 4, 'train_loss': 0.33168342579494825, 'val_acc': 0.9016, 'val_fgsm_0.03': 0.8342, 'time_s': 38.98520169800008}
+adv {'epoch': 5, 'train_loss': 0.309454083310474, 'val_acc': 0.9032, 'val_fgsm_0.03': 0.8376, 'time_s': 38.58548660100007}
+adv {'epoch': 6, 'train_loss': 0.2919151319113645, 'val_acc': 0.9052, 'val_fgsm_0.03': 0.8226, 'time_s': 38.12386182600005}
+adv {'epoch': 7, 'train_loss': 0.2766485776272687, 'val_acc': 0.9036, 'val_fgsm_0.03': 0.834, 'time_s': 37.356143341999996}
+adv {'epoch': 8, 'train_loss': 0.263195398794521, 'val_acc': 0.911, 'val_fgsm_0.03': 0.838, 'time_s': 37.945895609000104}
+Lab 7 baseline: eps=0: 0.9184, eps=0.01: 0.8113, eps=0.02: 0.6816, eps=0.05: 0.4070, eps=0.1: 0.2037
+deployed student (Lab 10): eps=0: 0.9100, eps=0.01: 0.8124, eps=0.02: 0.7024, eps=0.05: 0.4398, eps=0.1: 0.2147
+clean (this lab): eps=0: 0.9184, eps=0.01: 0.8113, eps=0.02: 0.6816, eps=0.05: 0.4070, eps=0.1: 0.2037
+adv-trained eps=0.03: eps=0: 0.9094, eps=0.01: 0.8842, eps=0.02: 0.8585, eps=0.05: 0.7689, eps=0.1: 0.5971
+transfer eps=0.01: {'on_clean_model': 0.8113, 'on_adv_trained': 0.9009}
+transfer eps=0.02: {'on_clean_model': 0.6816, 'on_adv_trained': 0.8911}
+transfer eps=0.05: {'on_clean_model': 0.407, 'on_adv_trained': 0.855}
+transfer eps=0.1: {'on_clean_model': 0.2037, 'on_adv_trained': 0.7636}

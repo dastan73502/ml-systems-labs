@@ -7,8 +7,6 @@ The preprocessor and the model are loaded once at start-up; one request = one ra
 """
 import time
 from contextlib import asynccontextmanager
-from typing import Literal
-
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -28,7 +26,7 @@ class Record(BaseModel):
     occupation: str
     relationship: str
     race: str
-    sex: Literal["Male", "Female"]
+    sex: str
     capital_gain: int = Field(alias="capital-gain", ge=0)
     capital_loss: int = Field(alias="capital-loss", ge=0)
     hours_per_week: int = Field(alias="hours-per-week", ge=1, le=99)
@@ -59,5 +57,13 @@ def health():
 @app.post("/predict")
 def predict(record: Record):
     t0 = time.perf_counter()
-    out = app.state.predictor.predict([record.model_dump(by_alias=True)])[0]
+    pred = app.state.predictor
+    # Lab 11 hardening: spelling variants are mapped to the training vocabulary, unknown values are rejected
+    # instead of being silently encoded as an all-zero one-hot vector.
+    records, unknown = pred.normalizer.normalize([record.model_dump(by_alias=True)])
+    if unknown:
+        return JSONResponse(status_code=400, content={"error": "invalid record", "details": [
+            f"body.{col}: unknown value {val!r}; allowed: {', '.join(pred.normalizer.allowed(col))}"
+            for _, col, val in unknown]})
+    out = pred.predict(records)[0]
     return {**out, "latency_ms": (time.perf_counter() - t0) * 1000}

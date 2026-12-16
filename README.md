@@ -102,6 +102,18 @@ python loadtest/run_loadtest.py
 python scripts/simulate_drift.py
 ```
 
+## Lab 11
+
+```
+cd project && python data_pipeline.py --raw-csv ../data/adult-all.csv && cd ..
+cd lab11
+python src/fgsm.py
+python src/corrupt.py
+python src/fairness.py
+python src/harden.py
+python src/bitflip.py
+```
+
 ## Individual project
 
 ```

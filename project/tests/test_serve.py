@@ -31,9 +31,25 @@ def test_predict(client):
     assert body["latency_ms"] > 0   # latency target is measured in train_baseline.py, not asserted here
 
 
-def test_unknown_category_is_handled(client):
+def test_unknown_category_is_400(client):
+    # Lab 11: unknown values used to be accepted silently (all-zero one-hot); now they are rejected
     r = client.post("/predict", json={**EXAMPLE, "native-country": "Atlantis"})
-    assert r.status_code == 200          # one-hot encoder ignores unseen categories
+    assert r.status_code == 400
+    assert "native-country" in r.json()["details"][0]
+
+
+def test_spelling_variants_give_the_same_answer(client):
+    ref = client.post("/predict", json=EXAMPLE).json()["p_over_50k"]
+    variant = {**EXAMPLE, "workclass": "private", "marital-status": "Married civ spouse",
+               "occupation": " EXEC-MANAGERIAL ", "sex": "male", "native-country": "United_States"}
+    r = client.post("/predict", json=variant)
+    assert r.status_code == 200
+    assert abs(r.json()["p_over_50k"] - ref) < 1e-6
+
+
+def test_missing_token_is_accepted(client):
+    r = client.post("/predict", json={**EXAMPLE, "occupation": "?"})
+    assert r.status_code == 200
 
 
 @pytest.mark.parametrize("field, value", [("age", 5), ("sex", "X"), ("hours-per-week", 0)])
