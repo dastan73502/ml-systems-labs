@@ -1,5 +1,6 @@
 import json
 import platform
+import sys
 import time
 
 import numpy as np
@@ -65,6 +66,7 @@ def single_layer_table():
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")
     torch.set_num_threads(torch.get_num_threads())
     results = {}
     flop_lines = [
@@ -111,12 +113,12 @@ def main():
         f"torch {torch.__version__}, threads {torch.get_num_threads()}, "
         f"{platform.processor() or platform.machine()}, Python {platform.python_version()}"
     )
-    (RESULTS / "single_layer_flops.md").write_text(single_layer_table() + "\n")
-    (RESULTS / "flops_breakdown.md").write_text("\n".join(breakdown) + "\n")
-    (RESULTS / "flops.md").write_text("\n".join(flop_lines) + "\n")
-    (RESULTS / "latency.md").write_text(env + "\n\n" + "\n".join(latency_lines) + "\n")
-    (RESULTS / "torchinfo_summary.md").write_text("\n".join(summaries))
-    (RESULTS / "cost.json").write_text(json.dumps(results, indent=2))
+    (RESULTS / "single_layer_flops.md").write_text(single_layer_table() + "\n", encoding="utf-8")
+    (RESULTS / "flops_breakdown.md").write_text("\n".join(breakdown) + "\n", encoding="utf-8")
+    (RESULTS / "flops.md").write_text("\n".join(flop_lines) + "\n", encoding="utf-8")
+    (RESULTS / "latency.md").write_text(env + "\n\n" + "\n".join(latency_lines) + "\n", encoding="utf-8")
+    (RESULTS / "torchinfo_summary.md").write_text("\n".join(summaries), encoding="utf-8")
+    (RESULTS / "cost.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     print(single_layer_table())
     print()
     print("\n".join(flop_lines))

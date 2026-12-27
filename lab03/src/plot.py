@@ -13,9 +13,10 @@ COLORS = {"MLP": "#2a6fdb", "CNN": "#e07b39", "Attention": "#3a9e5c"}
 def scatter(ax, xs, ys, names, xlabel, log_x=False):
     for x, y, name in zip(xs, ys, names):
         ax.scatter(x, y, s=120, color=COLORS[name], zorder=3)
-        ax.annotate(name, (x, y), textcoords="offset points", xytext=(8, 6), fontsize=10)
+        ax.annotate(name, (x, y), textcoords="offset points", xytext=(0, 10), ha="center", fontsize=10)
     if log_x:
         ax.set_xscale("log")
+    ax.margins(x=0.15, y=0.15)
     ax.set_xlabel(xlabel)
     ax.set_ylabel("Test accuracy")
     ax.grid(alpha=0.3)
@@ -33,6 +34,8 @@ def main():
 
     fig, axes = plt.subplots(1, 3, figsize=(16, 4.8), sharey=True)
     scatter(axes[0], params, test_acc, names, "Parameters", log_x=True)
+    axes[0].set_xticks([20_000, 50_000, 100_000, 200_000], ["20k", "50k", "100k", "200k"])
+    axes[0].minorticks_off()
     axes[0].set_title("Accuracy vs parameters")
     scatter(axes[1], lat1, test_acc, names, "Latency, batch 1 (ms, median of 100)")
     axes[1].set_title("Accuracy vs latency (batch 1)")

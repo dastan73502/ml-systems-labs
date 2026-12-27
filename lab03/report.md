@@ -4,8 +4,11 @@ Three small classifiers for Fashion-MNIST (MLP, CNN, patch-based Transformer) im
 
 ## How to run
 
+The results in this report were produced with the versions in `lab03/requirements.txt` (torch 2.14.1), not with the root `requirements.txt` (torch 2.3.1). Use a separate environment: with torch 2.3.1, thop reports a different value for the Transformer.
+
 ```
 cd lab03
+pip install -r requirements.txt
 python src/cost.py
 python src/train.py
 python src/plot.py
@@ -168,4 +171,4 @@ FLOPs alone do not predict latency. The CNN and the Transformer have almost the 
 
 **The CNN is the most cost-effective per parameter and the best when accuracy matters.** It has the highest accuracy with 11× fewer parameters than the MLP (20k vs 235k, 82 KB vs 0.94 MB), so it is the choice when model size or memory is the constraint, for example on a microcontroller. It is also the smallest of the three models, so its lead in accuracy comes from the inductive bias, not from extra capacity. On a CPU it pays for that in activation traffic. On a GPU, where convolutions are highly optimised and memory bandwidth is much higher, its latency gap would shrink.
 
-**The Transformer is not cost-effective at this scale.** It is beaten by the CNN on accuracy and size and by the MLP on accuracy and speed, so it is dominated on every axis. Attention pays off with longer sequences, bigger models and more training data, where operators are large enough to be compute-bound and the global receptive field matters.
+**The Transformer is not cost-effective at this scale.** It is beaten by the CNN on accuracy and size and by the MLP on accuracy and speed, and it is not the best of the three on any axis measured here. It does have advantages in pairwise comparisons: about 3× fewer parameters than the MLP and about 2× the batch-128 throughput of the CNN, but neither makes up for the lowest accuracy and the slowest batch-1 latency. Attention pays off with longer sequences, bigger models and more training data, where operators are large enough to be compute-bound and the global receptive field matters.

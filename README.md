@@ -30,8 +30,11 @@ python src/timing.py
 
 ## Lab 03
 
+Uses its own versions (torch 2.14.1), so install them in a separate environment.
+
 ```
 cd lab03
+pip install -r requirements.txt
 python src/cost.py
 python src/train.py
 python src/plot.py
