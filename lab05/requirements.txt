@@ -1,0 +1,7 @@
+# Python 3.13.18 (results/exec_modes.json)
+torch==2.15.0        # results/exec_modes.json: 2.15.0+cu132, run on CPU
+matplotlib==3.11.2   # metadata of results/moons.png
+# Not recorded in the results. These are the versions the scripts were checked with
+# (Windows, Python 3.11.8), not the ones the report was made with:
+numpy==2.4.6
+scikit-learn==1.9.1

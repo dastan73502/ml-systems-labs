@@ -42,8 +42,11 @@ python src/plot.py
 
 ## Lab 05
 
+Uses its own versions (PyTorch 2.15), so install them in a separate environment.
+
 ```
 cd lab05
+pip install -r requirements.txt
 python src/gradcheck.py
 python src/train_moons.py
 python src/exec_modes.py

@@ -6,6 +6,7 @@ A scalar reverse-mode autodiff engine written from scratch, validated against Py
 
 ```
 cd lab05
+pip install -r requirements.txt   # separate environment, not the root one
 python src/gradcheck.py
 python src/train_moons.py
 python src/exec_modes.py
@@ -21,7 +22,7 @@ python src/contiguity.py
 | `src/exec_modes.py` | Eager vs `torch.jit.trace` vs `torch.compile`: first call and steady-state latency |
 | `src/contiguity.py` | Shape, dtype, stride, contiguity; timing of ops on contiguous vs transposed inputs |
 
-All outputs are saved in `results/`. Numbers below are from one run on a 2-thread Linux CPU with PyTorch 2.15; absolute times will differ on another machine, the ratios are what matters.
+All outputs are saved in `results/`. Numbers below are from one run on a 2-thread Linux CPU with PyTorch 2.15.0 and Python 3.13.18 (see `requirements.txt`); absolute times will differ on another machine, the ratios are what matters.
 
 ## 1. Computation graph and reverse-mode autodiff
 
@@ -49,7 +50,7 @@ Full table: `results/gradcheck.md`.
 | Expression using all 9 ops, gradient w.r.t. a, b, c | max abs error vs PyTorch **4.4e-16**, vs central differences **3.6e-10** |
 | Same node used three times, `y = a·a + 2a + a` at a = 3 | engine 9.0, PyTorch 9.0, analytic 9.0 |
 | Two `backward()` calls without zeroing | 4.0 → 8.0 in both engine and PyTorch |
-| 2-8-8-1 MLP, BCE loss on 16 points, all 105 parameters | loss identical to 12 digits; max abs error vs PyTorch **2.8e-17**, vs numeric **1.5e-10** (max relative 9.4e-8) |
+| 2-8-8-1 MLP, BCE loss on 16 points, all 105 parameters | loss identical to 12 digits; max abs error vs PyTorch **4.2e-17**, vs numeric **1.5e-10** (max relative 9.4e-8) |
 
 The engine matches PyTorch autograd to machine precision. The difference to central differences (~1e-10) is the truncation and rounding error of the finite-difference formula with ε = 1e-6, not an error in the engine. The second accumulation test shows why training loops call `zero_grad()` before each step: without it the gradient of the previous step is added to the new one.
 
