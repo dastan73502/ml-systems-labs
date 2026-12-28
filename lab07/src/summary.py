@@ -97,10 +97,11 @@ def main():
             f"{r['train_macs'] / 1e12:.2f}T | {r['lat_b1']:.3f} | {r['lat_b64']:.2f} | "
             f"{r['energy_joules_per_1k']:.2f} |")
     lines.append("")
+    powers = [r["energy_cpu_power_w"] for r in rows]
     lines.append(f"Training MACs for pruned models are the fine-tune cost on top of the baseline "
                  f"({base_train_macs / 1e12:.2f}T MACs). *CodeCarbon estimate, batch 64, "
-                 f"CPU power model {rows[0]['energy_cpu_power_w']:.1f} W.")
-    (RESULTS / "summary.md").write_text("\n".join(lines) + "\n")
+                 f"reported CPU power {min(powers):.1f}-{max(powers):.1f} W.")
+    (RESULTS / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 
 

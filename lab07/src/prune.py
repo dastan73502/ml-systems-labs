@@ -144,11 +144,11 @@ def plot(results):
             label="structured, before fine-tune")
     for r in rows:
         ax.annotate(f"{r['filter_ratio']:.0%} filters", (r["param_reduction"], r["acc_after_ft"]),
-                    textcoords="offset points", xytext=(-20, -14), fontsize=8, color="C2")
+                    textcoords="offset points", xytext=(-20, 8), fontsize=8, color="C2")
     ax.axhline(results["baseline_acc"], color="grey", ls="--", lw=1, label="dense baseline")
     ax.set_xlabel("fraction of parameters removed (zeroed or deleted)")
     ax.set_ylabel("test accuracy")
-    ax.set_ylim(0.3, 0.95)
+    ax.set_ylim(0, 1)
     ax.grid(alpha=0.3)
     ax.legend(fontsize=7, loc="lower left")
     ax.set_title("Accuracy vs sparsity (3 fine-tune epochs)")
@@ -162,7 +162,7 @@ def plot(results):
     for r in results["structured"]:
         lines.append(f"| structured L2 filters | {r['filter_ratio']:.0%} | {r['param_reduction']:.1%} | "
                      f"{r['acc_before_ft']:.4f} | {r['acc_after_ft']:.4f} |")
-    (RESULTS / "prune.md").write_text("\n".join(lines) + "\n")
+    (RESULTS / "prune.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

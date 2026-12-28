@@ -51,7 +51,7 @@ def main():
         lines.append(f"| {name} | {r['test_acc']:.4f} | {r['params']:,} | {r['size_bytes'] / 1024:.0f} | "
                      f"{r['macs'] / 1e6:.2f}M | {r['latency_ms_b1']:.3f} | {r['latency_ms_b64']:.2f} |")
     from common import RESULTS
-    (RESULTS / "distill.md").write_text("\n".join(lines) + "\n")
+    (RESULTS / "distill.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     log("\n".join(lines))
 
 

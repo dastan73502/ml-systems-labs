@@ -68,8 +68,13 @@ python src/studies.py all
 
 ## Lab 07
 
+Uses its own versions (PyTorch 2.15), so install them in a separate environment.
+
+`pruned_global_95.pt`, `structured_10.pt` and `structured_25.pt` are not in git. On a fresh clone run `prune.py` before `latency_size.py`: it creates them, but repeats all fine-tuning runs and overwrites the saved pruning results.
+
 ```
 cd lab07
+pip install -r requirements.txt
 python src/baseline.py
 python src/prune.py
 python src/latency_size.py

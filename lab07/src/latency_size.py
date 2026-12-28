@@ -94,7 +94,7 @@ def main():
     for r in rows:
         lines.append(f"| {r['model']} | {mb(r['dense_bytes'])} | {mb(r['gzip_bytes'])} | {mb(r['csr64_bytes'])} | "
                      f"{mb(r['csr32_bytes'])} |")
-    (RESULTS / "latency_size.md").write_text("\n".join(lines).replace("nan", "–") + "\n")
+    (RESULTS / "latency_size.md").write_text("\n".join(lines).replace("nan", "–") + "\n", encoding="utf-8")
     print("\n".join(lines))
 
 
