@@ -55,8 +55,11 @@ python src/contiguity.py
 
 ## Lab 06
 
+Uses its own versions (PyTorch 2.15), so install them in a separate environment.
+
 ```
 cd lab06
+pip install -r requirements.txt
 python src/train.py
 python src/profile_epoch.py
 python src/profile_epoch.py --set data.num_workers=2

@@ -1,0 +1,10 @@
+torch==2.15.0        # results/profile_workers0.md: 2.15.0+cu132, run on CPU
+matplotlib==3.11.2   # metadata of the plots in results/
+# Not recorded in the results. These are the versions the scripts were checked with
+# (Windows, Python 3.11.8, short runs), not the ones the report was made with:
+mlflow==3.19.0       # the report only says "MLflow 3"
+sqlalchemy==2.0.59   # also works with MLflow 2.14.1
+psutil==7.2.2; sys_platform == "win32"   # peak memory on Windows
+torchvision==0.29.2
+numpy==2.4.6
+pyyaml==6.0.5

@@ -6,6 +6,7 @@ The CNN from Lab 3 (best test accuracy there, 0.8956) is moved into a reproducib
 
 ```
 cd lab06
+pip install -r requirements.txt                       # separate environment, not the root one
 python src/train.py                                   # one run with config.yaml
 python src/train.py --set run_name=sgd optim.name=sgd optim.lr=0.05 scheduler.name=cosine train.epochs=10
 python src/profile_epoch.py                           # task 2, num_workers=0
@@ -24,7 +25,7 @@ mlflow ui --backend-store-uri sqlite:///mlflow.db     # browse the runs
 | `src/studies.py` | 3-7. Studies, tables, plots, `results/mlflow_runs.csv` |
 | `../project/proposal.md` | 8. Individual project proposal |
 
-All numbers are from a 2-vCPU Linux VM (Intel Xeon, 2 intra-op threads), PyTorch 2.15, MLflow 3. `mlflow.db`, `mlruns/` and `checkpoints/` are git-ignored; the MLflow runs are exported to `results/mlflow_runs.csv`, and every run also writes `results/runs/<run_name>.json` with its config, per-epoch history, throughput and peak memory.
+All numbers are from a 2-vCPU Linux VM (Intel Xeon, 2 intra-op threads), PyTorch 2.15.0, MLflow 3 (see `requirements.txt`). `mlflow.db`, `mlruns/` and `checkpoints/` are git-ignored; the MLflow runs are exported to `results/mlflow_runs.csv`, and every run also writes `results/runs/<run_name>.json` with its config, per-epoch history, throughput and peak memory.
 
 ## 1. YAML-driven pipeline
 
@@ -44,7 +45,7 @@ Baseline run (`config.yaml` unchanged: Adam 1e-3, batch 128, 5 epochs): **val 0.
 
 ## 2. Profile of one epoch
 
-`record_function` ranges around the four phases of each step; the epoch is profiled in 50-step windows (`torch.profiler.schedule`) because a single trace of all 430 steps did not fit in 7 GB of RAM. A `perf_counter` wall-clock split of the same epoch is reported next to it as a check.
+`record_function` ranges around the four phases of each step; the epoch is profiled in 50-step windows (`torch.profiler.schedule`) because a single trace of all 430 steps did not fit in 7 GB of RAM. A `perf_counter` wall-clock split of the same epoch is reported next to it as a check. The table covers only the time inside the four phases. The whole profiled epoch took 151.1 s with 0 workers and 25.6 s with 2 workers; the rest is spent outside the phases, mostly by the profiler itself (collecting and summing the windows), so those wall times say nothing about training speed.
 
 | Phase | num_workers=0, s | share | num_workers=2, s | share |
 |---|---:|---:|---:|---:|
@@ -59,7 +60,7 @@ Full tables: `results/profile_workers0.md`, `results/profile_workers2.md`; top o
 - With `num_workers=0`, **data loading is the largest single phase (42%)**. torchvision's `FashionMNIST.__getitem__` converts every image to a PIL image, then `ToTensor` and `Normalize` run per sample in Python: the profiler shows 285,750 `aten::copy_`, 55,000 `aten::div` and 55,000 `aten::eq` calls for one epoch, i.e. several small tensor ops per image.
 - Among the model phases, the forward pass costs more than the backward. The most expensive operator is `max_pool2d_with_indices` (17% of self CPU time), ahead of the convolutions (`mkldnn_convolution` 9%, `convolution_backward` 13%). The network is tiny (20k parameters), so its convolutions are cheap and memory-bound layers such as pooling and ReLU dominate.
 - The optimizer step is only 2%: Adam on 20k parameters is a few vector operations.
-- With 2 workers, loading almost disappears from the main process (it now only waits for ready batches), but forward and backward get **2.7x and 1.9x slower**. The worker processes run on the same two cores as the two intra-op threads, so the compute loses CPU time. The epoch is slower overall (19.3 s vs 13.5 s). This is the result that task 3 explains.
+- With 2 workers, loading almost disappears from the main process (it now only waits for ready batches), but forward and backward get **2.7x and 1.9x slower**. The worker processes run on the same two cores as the two intra-op threads, so the compute loses CPU time. The four phases together are slower (19.3 s vs 13.5 s). This is the result that task 3 explains.
 
 ## 3. num_workers
 
@@ -83,7 +84,7 @@ Full tables: `results/profile_workers0.md`, `results/profile_workers2.md`; top o
 
 ## 4. Batch size
 
-Adam 1e-3 for every batch size (no learning-rate scaling), 5 epochs, `num_workers=0`. Each run is a separate process, so the peak RSS (`ru_maxrss`) belongs to that run alone.
+Adam 1e-3 for every batch size (no learning-rate scaling), 5 epochs, `num_workers=0`. Each run is a separate process, so the peak RSS (`ru_maxrss` on Linux, peak working set on Windows) belongs to that run alone.
 
 ![batch_size](results/batch_size.png)
 
@@ -95,10 +96,10 @@ Adam 1e-3 for every batch size (no learning-rate scaling), 5 epochs, `num_worker
 | 256 | 5,088 | 1144 | 0.8916 | 0.8881 | 1,075 |
 | 512 | 5,053 | 1152 | 0.8814 | 0.8780 | 540 |
 
-- **Throughput** rises from 32 to 128 (+26%), because per-batch Python overhead (DataLoader collate, optimizer step, kernel launches) is amortised over more samples. It is flat after 128: the work is now dominated by per-sample loading (42% of the step, task 2) and by the convolutions, which already keep both cores busy.
+- **Throughput** rises from 32 to 128 (+26%), because per-batch Python overhead (DataLoader collate, optimizer step, kernel launches) is amortised over more samples. It is flat after 128: the work is now dominated by per-sample loading (42% of the step, task 2) and by the convolutions, which already keep both cores busy. Throughput is noisy: the same batch-256 configuration gave 5,088 samples/s here and 5,640 in section 6, so differences of about 10% or less are not reliable.
 - **Memory:** about 1 GB of every run is the process itself (PyTorch, torchvision, MLflow). On top of that, activation memory grows with the batch: +76 MB from 32 to 512. For this 20k-parameter model the activations (16×28×28 and 32×14×14 maps per image) are what scales with the batch, not the weights.
 - **Accuracy after 5 epochs falls as the batch grows** (0.902 → 0.878), because the number of optimizer steps falls 16x at the same learning rate. Batch 512 is not worse per step; it simply gets 540 updates instead of 8,595. A fair large-batch comparison would scale the learning rate (linear scaling rule) or train for the same number of steps.
-- Best trade-off on this machine: batch 64-128, about 97% of the peak throughput with the best accuracy for a fixed epoch budget.
+- Best trade-off on this machine: batch 64-128, 96-100% of the peak throughput with the best accuracy for a fixed epoch budget.
 
 ## 5. Learning-rate schedules and optimizers
 
@@ -133,9 +134,9 @@ Batch 256 directly vs batch 64 with 4 accumulation steps (loss divided by 4 befo
 | test acc | | | 0.8881 | 0.8884 | |
 | throughput | | | 5,640 samples/s | 5,187 samples/s | |
 
-**Training behaviour is the same.** The `RandomSampler` draws one permutation of the 55,000 indices from the DataLoader generator, independent of the batch size. So with the same seed, four consecutive micro-batches of 64 are exactly the samples of one batch of 256, and the accumulated gradient equals the large-batch gradient. The losses agree to 4-5 decimals. The remaining differences come from the order of floating-point summation, plus one detail: the last group of the epoch (3×64 + 24 samples) weights its micro-batch means equally rather than by size. The model has no BatchNorm; with BatchNorm, accumulation would not be exact, because statistics would be computed over 64 samples instead of 256.
+**Training behaviour is the same.** The `RandomSampler` draws one permutation of the 55,000 indices from the DataLoader generator, independent of the batch size. So with the same seed, four consecutive micro-batches of 64 are exactly the samples of one batch of 256, and the accumulated gradient equals the large-batch gradient. The epoch losses differ by at most 1.4e-4 (epoch 4: 0.31142 vs 0.31156), in the other epochs by less than 6e-5. The remaining differences come from the order of floating-point summation, plus one detail: the last group of the epoch (3×64 + 24 samples) weights its micro-batch means equally rather than by size. The model has no BatchNorm; with BatchNorm, accumulation would not be exact, because statistics would be computed over 64 samples instead of 256.
 
-The cost is 8% lower throughput: four small forward/backward passes use the CPU less efficiently than one large one. Accumulation is worth it when memory limits the batch size, not for speed.
+Throughput was 8% lower with accumulation (5,187 vs 5,640 samples/s), but this is within run-to-run noise: the same batch-256 configuration gave only 5,088 samples/s in section 4. These runs therefore do not show a speed cost. Accumulation is worth it when memory limits the batch size; it is not a way to gain speed.
 
 ## 7. Interrupt and resume
 

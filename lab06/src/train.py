@@ -6,7 +6,6 @@
 """
 import argparse
 import json
-import resource
 import sys
 import time
 from pathlib import Path
@@ -20,7 +19,12 @@ from common import (LAB_DIR, build_model, build_optimizer, build_scheduler, eval
 
 
 def peak_rss_mb():
-    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
+    """Peak resident memory of this process. `resource` exists only on Unix, so Windows uses psutil."""
+    if sys.platform == "win32":
+        import psutil
+        return psutil.Process().memory_info().peak_wset / 2**20
+    import resource
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024   # Linux reports KB
 
 
 def save_checkpoint(path, state):
